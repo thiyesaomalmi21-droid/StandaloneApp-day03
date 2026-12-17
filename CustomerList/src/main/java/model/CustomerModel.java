@@ -47,5 +47,15 @@ public class CustomerModel {
     public void setSalary(double salary) {
         this.salary = salary;
     }
+
+    @Override
+    public String toString() {
+        return "CustomerModel{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", city='" + city + '\'' +
+                ", salary=" + salary +
+                '}';
+    }
 }
 

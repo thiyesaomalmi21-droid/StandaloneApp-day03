@@ -2,15 +2,21 @@ package controller;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import model.CustomerModel;
 
+import java.net.URL;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
-public class Controller {
+public class Controller  implements Initializable {
 
     @FXML
     private JFXButton ReloadBtn;
@@ -44,6 +50,11 @@ public class Controller {
 
     @FXML
     void reloadAction(ActionEvent event) {
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        cityColumn.setCellValueFactory(new PropertyValueFactory<>("city"));
+        slaryColumn.setCellValueFactory(new PropertyValueFactory<>("salary"));
+
         try {
             Connection connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/Thogkade","root","1234");
             System.out.println(connection);
@@ -51,6 +62,21 @@ public class Controller {
             Statement statement=connection.createStatement();
             ResultSet resultSet= statement.executeQuery("SELECT * FROM Customer");
             System.out.println(resultSet);
+
+            ArrayList<CustomerModel> customerModelArrayList=new ArrayList<>();
+
+            while (resultSet.next()){
+                customerModelArrayList.add(
+                        new CustomerModel(
+                                resultSet.getString(1),
+                                resultSet.getString(2),
+                                resultSet.getString(3),
+                                resultSet.getDouble(4)
+                        )
+                );
+            }
+            System.out.println(customerModelArrayList);
+            employeeTable.setItems(FXCollections.observableArrayList(customerModelArrayList));
 
 
 
@@ -60,4 +86,8 @@ public class Controller {
 
     }
 
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        reloadAction(new ActionEvent());
+    }
 }
