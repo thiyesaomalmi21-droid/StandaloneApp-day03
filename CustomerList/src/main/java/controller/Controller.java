@@ -136,7 +136,15 @@ public class Controller  implements Initializable {
 
     @FXML
     void actionUpdate(ActionEvent event) {
-
+        String name=txtName.getText();
+        String id=txtId.getText();
+        try {
+            Connection connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/Thogkade","root","1234");
+            Statement statement=connection.createStatement();
+            statement.executeUpdate("UPDATE Customer SET name ="+"'"+name+"'" +"WHERE id = "+id+";" );
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
