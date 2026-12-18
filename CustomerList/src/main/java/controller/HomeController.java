@@ -23,6 +23,9 @@ public class HomeController {
             FXMLLoader fxmlLoader=new FXMLLoader(getClass().getResource("/view/customer.fxml"));
             stage.setScene(new Scene(fxmlLoader.load()));
             stage.show();
+
+            Stage currentStage=(Stage)btnOpenEmployeeTablle.getScene().getWindow();
+            currentStage.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
