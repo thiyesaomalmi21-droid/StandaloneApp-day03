@@ -102,6 +102,16 @@ public class Controller  implements Initializable {
         double salary=Double.parseDouble(txtSalary.getText());
 
         System.out.println(id +"," +name +"," +city+"," + salary);
+
+
+        try {
+            Connection  connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/Thogkade","root","1234");
+            Statement statement=connection.createStatement();
+            statement.executeUpdate("INSERT INTO Customer VALUES "+"("+id+",'"+name+"',"+"'"+city+"',"+salary+");");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
 }
