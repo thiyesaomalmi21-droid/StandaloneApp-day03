@@ -52,6 +52,12 @@ public class Controller  implements Initializable {
     private JFXButton btnAdd;
 
     @FXML
+    private JFXButton btnDlt;
+
+    @FXML
+    private JFXButton btnUpdt;
+
+    @FXML
     void reloadAction(ActionEvent event) {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -111,6 +117,25 @@ public class Controller  implements Initializable {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
+    }
+    @FXML
+    void actionDelete(ActionEvent event) {
+        String id=txtId.getText();
+
+        try {
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/Thogkade","root","1234");
+            Statement statement=connection.createStatement();
+            statement.executeUpdate("DELETE FROM Customer WHERE id = "+id +";");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+
+    }
+
+    @FXML
+    void actionUpdate(ActionEvent event) {
 
     }
 

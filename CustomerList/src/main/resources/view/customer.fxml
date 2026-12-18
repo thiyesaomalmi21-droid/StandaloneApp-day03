@@ -19,7 +19,7 @@
       <JFXTextField fx:id="txtName" layoutX="223.0" layoutY="69.0" promptText="name" style="-fx-background-color: #ffb8b8;" />
       <JFXTextField fx:id="txtCity" layoutX="35.0" layoutY="128.0" promptText="City" style="-fx-background-color: #ffb8b8;" />
       <JFXTextField fx:id="txtSalary" layoutX="223.0" layoutY="128.0" promptText="salary" style="-fx-background-color: #ffb8b8;" />
-      <JFXButton fx:id="ReloadBtn" layoutX="448.0" layoutY="128.0" onAction="#reloadAction" style="-fx-background-color: #fd79a8;" text="Reload" />
+      <JFXButton fx:id="ReloadBtn" layoutX="458.0" layoutY="122.0" onAction="#reloadAction" style="-fx-background-color: #fd79a8;" text="Reload" />
       <TableView fx:id="employeeTable" layoutX="70.0" layoutY="170.0" prefHeight="200.0" prefWidth="484.0" style="-fx-background-color: #F8EFBA;">
         <columns>
           <TableColumn fx:id="idColumn" prefWidth="105.60003662109375" text="ID" />
@@ -28,6 +28,8 @@
             <TableColumn fx:id="slaryColumn" prefWidth="133.60003662109375" text="Salary" />
         </columns>
       </TableView>
-      <JFXButton fx:id="btnAdd" layoutX="383.0" layoutY="128.0" onAction="#addAction" style="-fx-background-color: #f78fb3;" text="ADD" />
+      <JFXButton fx:id="btnAdd" layoutX="377.0" layoutY="82.0" onAction="#addAction" style="-fx-background-color: #f78fb3;" text="ADD" />
+      <JFXButton fx:id="btnUpdt" layoutX="445.0" layoutY="82.0" onAction="#actionUpdate" style="-fx-background-color: #f78fb3;" text="Upadate" />
+      <JFXButton fx:id="btnDlt" layoutX="377.0" layoutY="122.0" onAction="#actionDelete" style="-fx-background-color: #f78fb3;" text="Delete" />
    </children>
 </AnchorPane>
