@@ -49,6 +49,9 @@ public class Controller  implements Initializable {
     private JFXTextField txtSalary;
 
     @FXML
+    private JFXButton btnAdd;
+
+    @FXML
     void reloadAction(ActionEvent event) {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -57,11 +60,11 @@ public class Controller  implements Initializable {
 
         try {
             Connection connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/Thogkade","root","1234");
-            System.out.println(connection);
+//            System.out.println(connection);
 
             Statement statement=connection.createStatement();
             ResultSet resultSet= statement.executeQuery("SELECT * FROM Customer");
-            System.out.println(resultSet);
+//            System.out.println(resultSet);
 
             ArrayList<CustomerModel> customerModelArrayList=new ArrayList<>();
 
@@ -75,7 +78,7 @@ public class Controller  implements Initializable {
                         )
                 );
             }
-            System.out.println(customerModelArrayList);
+//            System.out.println(customerModelArrayList);
             employeeTable.setItems(FXCollections.observableArrayList(customerModelArrayList));
 
 
@@ -90,4 +93,15 @@ public class Controller  implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         reloadAction(new ActionEvent());
     }
+
+    @FXML
+    void addAction(ActionEvent event) {
+        String id=txtId.getText();
+        String name=txtName.getText();
+        String city=txtCity.getText();
+        double salary=Double.parseDouble(txtSalary.getText());
+
+        System.out.println(id +"," +name +"," +city+"," + salary);
+    }
+
 }

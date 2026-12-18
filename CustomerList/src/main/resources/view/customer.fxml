@@ -8,7 +8,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #ffcccc;" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
    <children>
       <Label alignment="CENTER" layoutX="12.0" layoutY="10.0" prefHeight="34.0" prefWidth="576.0" style="-fx-background-color: #b71540;" text="Employee List" textFill="#f7f7f7fd">
@@ -29,5 +28,6 @@
             <TableColumn fx:id="slaryColumn" prefWidth="133.60003662109375" text="Salary" />
         </columns>
       </TableView>
+      <JFXButton fx:id="btnAdd" layoutX="383.0" layoutY="128.0" onAction="#addAction" style="-fx-background-color: #f78fb3;" text="ADD" />
    </children>
 </AnchorPane>
